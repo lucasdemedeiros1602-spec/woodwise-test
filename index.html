@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Woodwise Tree Solutions — Sydney, Australia</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green-dark: #0E3B1E;
+    --green-mid: #4C7F2D;
+    --brown: #3B2414;
+    --white: #FFFFFF;
+    --gray: #DADADA;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--white);
+    color: var(--green-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 4vw;
+    height: 72px;
+    background: rgba(14,59,30,0.95);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid rgba(76,127,45,0.2);
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    flex-shrink: 0;
+  }
+
+  .nav-logo img {
+    height: 44px; width: 44px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 2px;
+  }
+
+  .nav-logo-text {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--white);
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-weight: 300;
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: rgba(218,218,218,0.6);
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    letter-spacing: 0.01em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--white); }
+
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    flex-shrink: 0;
+  }
+
+  .nav-phone {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-phone-icon {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    background: rgba(76,127,45,0.25);
+    border: 1px solid rgba(76,127,45,0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .nav-phone-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .nav-phone-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 0.01em;
+  }
+
+  .nav-phone-sub {
+    font-size: 0.65rem;
+    color: rgba(218,218,218,0.5);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .btn-nav-quote {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 22px;
+    background: var(--green-mid);
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.875rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 7px;
+    letter-spacing: 0.01em;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 4px 16px rgba(76,127,45,0.4);
+    white-space: nowrap;
+  }
+
+  .btn-nav-quote:hover {
+    background: #5a9635;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 22px rgba(76,127,45,0.5);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    display: grid;
+    grid-template-columns: 52% 48%;
+    min-height: 100vh;
+    padding-top: 72px;
+  }
+
+  .hero-left {
+    background: var(--green-dark);
+    padding: 72px 5vw 60px 5vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-left::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 60% at 0% 100%, rgba(59,36,20,0.45) 0%, transparent 55%),
+      radial-gradient(ellipse 60% 50% at 100% 0%, rgba(76,127,45,0.12) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .hero-left-inner {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+  }
+
+  .hero-top-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 16px;
+    background: rgba(76,127,45,0.18);
+    border: 1px solid rgba(76,127,45,0.45);
+    border-radius: 100px;
+    margin-bottom: 32px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #8fcf5a;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .hero-top-badge::before {
+    content: '🌿';
+    font-size: 0.9rem;
+  }
+
+  .hero-headline {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2.4rem, 3.6vw, 4rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+    margin-bottom: 22px;
+  }
+
+  .hero-headline .line-white { color: var(--white); display: block; }
+  .hero-headline .line-green { color: var(--green-mid); display: block; }
+
+  .hero-sub {
+    font-size: 1rem;
+    color: rgba(218,218,218,0.8);
+    line-height: 1.7;
+    margin-bottom: 36px;
+    max-width: 440px;
+  }
+
+  .hero-ctas {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 44px;
+  }
+
+  .btn-hero-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 15px 30px;
+    background: var(--green-mid);
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 8px;
+    letter-spacing: 0.01em;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 6px 24px rgba(76,127,45,0.45), 0 2px 6px rgba(0,0,0,0.3);
+  }
+
+  .btn-hero-primary:hover {
+    background: #5a9635;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 32px rgba(76,127,45,0.55);
+  }
+
+  .btn-hero-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 14px 26px;
+    background: transparent;
+    color: rgba(255,255,255,0.88);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 8px;
+    border: 1.5px solid rgba(255,255,255,0.3);
+    letter-spacing: 0.01em;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .btn-hero-phone:hover {
+    border-color: rgba(255,255,255,0.6);
+    color: var(--white);
+    background: rgba(255,255,255,0.07);
+  }
+
+  /* ── TRUST BADGES ── */
+  .trust-badges {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+
+  .trust-badge {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  .trust-badge-icon {
+    width: 34px; height: 34px;
+    border-radius: 8px;
+    background: rgba(76,127,45,0.15);
+    border: 1px solid rgba(76,127,45,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .trust-badge-text strong {
+    display: block;
+    font-family: 'Sora', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.3;
+  }
+
+  .trust-badge-text span {
+    font-size: 0.7rem;
+    color: rgba(218,218,218,0.5);
+    line-height: 1.3;
+  }
+
+  /* ── HERO RIGHT / PHOTO ── */
+  .hero-right {
+    position: relative;
+    overflow: hidden;
+    background: var(--green-dark);
+  }
+
+  .hero-right img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 15%;
+    display: block;
+    filter: brightness(0.82) saturate(0.9);
+  }
+
+  .hero-right-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(14,59,30,0.55) 0%,
+      rgba(14,59,30,0.1) 40%,
+      rgba(14,59,30,0.0) 100%
+    );
+  }
+
+  .hero-badge-circle {
+    position: absolute;
+    top: 40px;
+    right: 40px;
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--green-dark);
+    border: 3px solid var(--green-mid);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4), 0 0 0 6px rgba(14,59,30,0.5);
+    z-index: 3;
+  }
+
+  .hero-badge-circle-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .hero-badge-circle-label {
+    font-size: 0.55rem;
+    font-weight: 600;
+    color: rgba(218,218,218,0.8);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    margin-top: 3px;
+  }
+
+  .hero-badge-circle-stars {
+    color: #f5c518;
+    font-size: 0.55rem;
+    letter-spacing: 1px;
+    margin-top: 5px;
+  }
+
+  /* ── STATS BAR ── */
+  #stats-bar {
+    background: var(--green-dark);
+    border-top: 1px solid rgba(76,127,45,0.2);
+    padding: 0;
+  }
+
+  .stats-bar-inner {
+    display: flex;
+    align-items: stretch;
+    max-width: 100%;
+    padding: 0 5vw;
+  }
+
+  .stats-bar-numbers {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    flex: 1;
+  }
+
+  .stats-bar-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 28px 40px 28px 0;
+    position: relative;
+  }
+
+  .stats-bar-item:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    height: 36px;
+    width: 1px;
+    background: rgba(76,127,45,0.3);
+  }
+
+  .stats-bar-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  .stats-bar-label {
+    font-size: 0.72rem;
+    color: rgba(218,218,218,0.55);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-top: 4px;
+  }
+
+  .stats-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0 20px 40px;
+    border-left: 1px solid rgba(76,127,45,0.3);
+    flex-shrink: 0;
+  }
+
+  .stats-bar-urgent {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stats-bar-urgent strong {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .stats-bar-urgent span {
+    font-size: 0.72rem;
+    color: rgba(218,218,218,0.5);
+    margin-top: 3px;
+  }
+
+  .btn-emergency {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 22px;
+    background: transparent;
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 7px;
+    border: 1.5px solid rgba(76,127,45,0.6);
+    letter-spacing: 0.01em;
+    white-space: nowrap;
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .btn-emergency:hover {
+    border-color: var(--green-mid);
+    background: rgba(76,127,45,0.12);
+  }
+
+  /* ── SECTIONS SHARED ── */
+  section {
+    padding: 100px 5vw;
+  }
+
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--green-mid);
+    margin-bottom: 14px;
+  }
+
+  .section-label::before {
+    content: '';
+    width: 20px; height: 2px;
+    background: var(--green-mid);
+    border-radius: 2px;
+  }
+
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.7rem);
+    font-weight: 800;
+    color: var(--green-dark);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 1rem;
+    color: #5a6e60;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  /* ── SERVICES ── */
+  #services {
+    background: #f5f8f3;
+    position: relative;
+    padding-top: 90px;
+    padding-bottom: 90px;
+  }
+
+  #services::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-dark), var(--brown));
+  }
+
+  .services-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+
+  .services-header .section-label { justify-content: center; }
+  .services-header .section-label::before { display: none; }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .service-card {
+    background: var(--white);
+    border-radius: 16px;
+    padding: 34px 26px;
+    border: 1px solid #e4ece5;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s;
+    cursor: default;
+  }
+
+  .service-card::after {
+    content: '';
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--green-mid), var(--green-dark));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+  }
+
+  .service-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(14,59,30,0.1), 0 4px 12px rgba(14,59,30,0.06);
+  }
+
+  .service-card:hover::after { transform: scaleX(1); }
+
+  .service-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, rgba(76,127,45,0.13), rgba(14,59,30,0.07));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 18px;
+    font-size: 1.5rem;
+  }
+
+  .service-name {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--green-dark);
+    margin-bottom: 10px;
+    letter-spacing: -0.01em;
+  }
+
+  .service-desc {
+    font-size: 0.875rem;
+    color: #6b7e70;
+    line-height: 1.65;
+  }
+
+  /* ── WHY US ── */
+  #why { background: var(--white); }
+
+  .why-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .why-cards {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+
+  .why-card {
+    background: var(--green-dark);
+    border-radius: 20px;
+    padding: 30px 22px;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.25s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.25s;
+  }
+
+  .why-card:hover {
+    transform: translateY(-4px) scale(1.01);
+    box-shadow: 0 16px 40px rgba(14,59,30,0.25);
+  }
+
+  .why-card::after {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    border-radius: 50%;
+    background: rgba(76,127,45,0.1);
+  }
+
+  .why-card:nth-child(2) { background: var(--green-mid); }
+  .why-card:nth-child(4) { background: var(--brown); }
+
+  .why-card-icon { font-size: 1.7rem; margin-bottom: 14px; }
+
+  .why-card-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  .why-card-desc {
+    font-size: 0.82rem;
+    color: rgba(218,218,218,0.7);
+    line-height: 1.6;
+  }
+
+  /* ── CTA SECTION ── */
+  #cta {
+    background: var(--green-dark);
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    padding: 120px 5vw;
+  }
+
+  #cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 80% 80% at 50% 110%, rgba(76,127,45,0.28) 0%, transparent 55%),
+      radial-gradient(ellipse 40% 40% at 80% 20%, rgba(59,36,20,0.3) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .cta-content {
+    position: relative;
+    z-index: 2;
+    max-width: 640px;
+    margin: 0 auto;
+  }
+
+  .cta-title {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: var(--white);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+
+  .cta-title em { font-style: normal; color: #8fcf5a; }
+
+  .cta-sub {
+    font-size: 1rem;
+    color: rgba(218,218,218,0.75);
+    line-height: 1.7;
+    margin-bottom: 44px;
+  }
+
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 18px 44px;
+    background: var(--green-mid);
+    color: var(--white);
+    font-family: 'Sora', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 10px;
+    letter-spacing: 0.01em;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 8px 32px rgba(76,127,45,0.45);
+  }
+
+  .btn-cta:hover {
+    background: #5a9635;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 40px rgba(76,127,45,0.55);
+  }
+
+  .cta-note {
+    margin-top: 20px;
+    font-size: 0.8rem;
+    color: rgba(218,218,218,0.4);
+    letter-spacing: 0.05em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #07200f;
+    padding: 40px 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid rgba(76,127,45,0.12);
+  }
+
+  .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .footer-brand img {
+    height: 38px; width: 38px;
+    object-fit: contain;
+    border-radius: 50%;
+    background: white;
+    padding: 2px;
+  }
+
+  .footer-brand-text {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: rgba(255,255,255,0.65);
+    letter-spacing: -0.01em;
+  }
+
+  .footer-right {
+    font-size: 0.78rem;
+    color: rgba(218,218,218,0.3);
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  /* ── REVEAL ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.65s cubic-bezier(0.22,1,0.36,1), transform 0.65s cubic-bezier(0.22,1,0.36,1);
+  }
+
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-delay-1 { transition-delay: 0.1s; }
+  .reveal-delay-2 { transition-delay: 0.2s; }
+  .reveal-delay-3 { transition-delay: 0.3s; }
+  .reveal-delay-4 { transition-delay: 0.4s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 1024px) {
+    .nav-phone { display: none; }
+  }
+
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; }
+
+    .hero-right {
+      height: 360px;
+      order: -1;
+    }
+
+    .hero-left { padding: 52px 6vw 56px; }
+
+    .stats-bar-inner { flex-direction: column; gap: 0; }
+    .stats-bar-numbers { flex-wrap: wrap; gap: 0; width: 100%; }
+    .stats-bar-item { padding: 20px 28px 20px 0; }
+    .stats-bar-right { border-left: none; border-top: 1px solid rgba(76,127,45,0.25); padding: 24px 0 24px; width: 100%; }
+
+    .services-grid { grid-template-columns: 1fr 1fr; }
+
+    .why-layout { grid-template-columns: 1fr; gap: 48px; }
+
+    footer { flex-direction: column; gap: 20px; text-align: center; }
+    .footer-right { text-align: center; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 560px) {
+    .services-grid { grid-template-columns: 1fr; }
+    .why-cards { grid-template-columns: 1fr; }
+    .trust-badges { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">
+    <img src="brand_assets/LOGO.jpg" alt="Woodwise logo" />
+    <div class="nav-logo-text">
+      Woodwise
+      <span>Tree Solutions</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#why">About Us</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+  <div class="nav-right">
+    <a href="tel:0412345678" class="nav-phone">
+      <div class="nav-phone-icon">📞</div>
+      <div class="nav-phone-text">
+        <span class="nav-phone-num">0412 345 678</span>
+        <span class="nav-phone-sub">24/7 Emergency Service</span>
+      </div>
+    </a>
+    <a href="#cta" class="btn-nav-quote">Get a Free Quote →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+
+  <!-- LEFT: Text content -->
+  <div class="hero-left">
+    <div class="hero-left-inner">
+
+      <div class="hero-top-badge">Sydney's Tree Experts</div>
+
+      <h1 class="hero-headline">
+        <span class="line-white">Dangerous trees<br>removed.</span>
+        <span class="line-green">Properties protected.</span>
+      </h1>
+
+      <p class="hero-sub">
+        Professional tree removal, pruning and care across Sydney.
+        Safe, efficient and fully insured tree services you can trust.
+      </p>
+
+      <div class="hero-ctas">
+        <a href="#cta" class="btn-hero-primary">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Get a Free Quote →
+        </a>
+        <a href="tel:0412345678" class="btn-hero-phone">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.38 2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.64a16 16 0 0 0 6 6l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          Call 0412 345 678
+        </a>
+      </div>
+
+      <div class="trust-badges">
+        <div class="trust-badge">
+          <div class="trust-badge-icon">🛡️</div>
+          <div class="trust-badge-text">
+            <strong>Fully Insured</strong>
+            <span>$20M Public Liability</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge-icon">🌳</div>
+          <div class="trust-badge-text">
+            <strong>Qualified Arborists</strong>
+            <span>Expert Tree Care</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge-icon">⚡</div>
+          <div class="trust-badge-text">
+            <strong>24/7 Emergency</strong>
+            <span>Rapid Response</span>
+          </div>
+        </div>
+        <div class="trust-badge">
+          <div class="trust-badge-icon">🌱</div>
+          <div class="trust-badge-text">
+            <strong>Sustainable Practices</strong>
+            <span>Care for Your Landscape</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: Photo panel -->
+  <div class="hero-right">
+    <img
+      src="brand_assets/worker-photo.png"
+      alt="Woodwise arborist at work"
+    />
+    <div class="hero-right-overlay"></div>
+    <div class="hero-badge-circle">
+      <div class="hero-badge-circle-num">500+</div>
+      <div class="hero-badge-circle-label">Jobs<br>Completed</div>
+      <div class="hero-badge-circle-stars">★★★★★</div>
+    </div>
+  </div>
+
+</section>
+
+<!-- STATS BAR -->
+<div id="stats-bar">
+  <div class="stats-bar-inner">
+    <div class="stats-bar-numbers">
+      <div class="stats-bar-item">
+        <div class="stats-bar-num">500+</div>
+        <div class="stats-bar-label">Jobs Completed</div>
+      </div>
+      <div class="stats-bar-item">
+        <div class="stats-bar-num">12+</div>
+        <div class="stats-bar-label">Years Experience</div>
+      </div>
+      <div class="stats-bar-item">
+        <div class="stats-bar-num">100%</div>
+        <div class="stats-bar-label">Insured &amp; Compliant</div>
+      </div>
+      <div class="stats-bar-item">
+        <div class="stats-bar-num">5.0 <span style="color:#f5c518;font-size:1.4rem;">★</span></div>
+        <div class="stats-bar-label">Google Rating (120+ Reviews)</div>
+      </div>
+    </div>
+    <div class="stats-bar-right">
+      <div class="stats-bar-urgent">
+        <strong>Need urgent help?</strong>
+        <span>We're available 24/7 for emergency<br>tree removal across Sydney.</span>
+      </div>
+      <a href="tel:0412345678" class="btn-emergency">
+        📞 Emergency Call 0412 345 678
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="services-header">
+    <div class="section-label reveal">Our Services</div>
+    <h2 class="section-title reveal reveal-delay-1">Complete Tree Solutions</h2>
+    <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;">From emergency call-outs to scheduled maintenance, our certified arborists handle every aspect of tree management.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card reveal">
+      <div class="service-icon">🪓</div>
+      <div class="service-name">Tree Removal</div>
+      <p class="service-desc">Safe, efficient removal of hazardous, diseased, or unwanted trees. We handle everything from small ornamentals to large canopy trees.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">✂️</div>
+      <div class="service-name">Pruning & Hedging</div>
+      <p class="service-desc">Expert shaping and thinning to improve structure, health, and aesthetics — transforming overgrown trees into stunning features.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">🔩</div>
+      <div class="service-name">Stump Grinding</div>
+      <p class="service-desc">Complete stump removal below ground level using professional grinding equipment, leaving your yard clean and ready to use.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-1">
+      <div class="service-icon">🚨</div>
+      <div class="service-name">Emergency Services</div>
+      <p class="service-desc">24/7 rapid response for storm damage, fallen trees, and urgent hazards. We're here when you need us most.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-2">
+      <div class="service-icon">🌿</div>
+      <div class="service-name">Land Clearing</div>
+      <p class="service-desc">Full-scale vegetation clearing for development, bushfire prevention, or property upgrades — efficient and environmentally responsible.</p>
+    </div>
+    <div class="service-card reveal reveal-delay-3">
+      <div class="service-icon">🌴</div>
+      <div class="service-name">Palm Maintenance</div>
+      <p class="service-desc">Specialist palm frond removal, cleaning, and shaping to keep your palms looking pristine and prevent fire hazards.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="why-layout">
+    <div>
+      <div class="section-label reveal">Why Woodwise</div>
+      <h2 class="section-title reveal reveal-delay-1">The standard others<br>measure against.</h2>
+      <p class="section-sub reveal reveal-delay-2">
+        Sydney's property owners trust Woodwise because we combine deep horticultural knowledge with professional-grade equipment and a genuine commitment to your property's long-term health.
+      </p>
+      <div class="reveal reveal-delay-3" style="margin-top:36px;display:flex;gap:14px;flex-wrap:wrap;">
+        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:#4a6550;">
+          <span style="color:var(--green-mid);font-weight:700;">✓</span> Fully insured
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:#4a6550;">
+          <span style="color:var(--green-mid);font-weight:700;">✓</span> Arborist certified
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:#4a6550;">
+          <span style="color:var(--green-mid);font-weight:700;">✓</span> Council approved
+        </div>
+        <div style="display:flex;align-items:center;gap:7px;font-size:0.82rem;color:#4a6550;">
+          <span style="color:var(--green-mid);font-weight:700;">✓</span> Free quotes
+        </div>
+      </div>
+    </div>
+    <div class="why-cards">
+      <div class="why-card reveal">
+        <div class="why-card-icon">🏆</div>
+        <div class="why-card-title">Professional</div>
+        <p class="why-card-desc">Certified arborists with industry-leading equipment and proven techniques.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-1">
+        <div class="why-card-icon">⏱️</div>
+        <div class="why-card-title">Reliable</div>
+        <p class="why-card-desc">On time, every time. We show up when promised and finish what we start.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-2">
+        <div class="why-card-icon">🌱</div>
+        <div class="why-card-title">Sustainable</div>
+        <p class="why-card-desc">Environmentally conscious disposal, mulching, and habitat preservation.</p>
+      </div>
+      <div class="why-card reveal reveal-delay-3">
+        <div class="why-card-icon">💬</div>
+        <div class="why-card-title">Accessible</div>
+        <p class="why-card-desc">Plain language advice, transparent pricing, and friendly service every time.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-content">
+    <div class="section-label reveal" style="color:#8fcf5a;justify-content:center;">Ready When You Are</div>
+    <h2 class="cta-title reveal reveal-delay-1">Ready to <em>transform</em><br>your trees?</h2>
+    <p class="cta-sub reveal reveal-delay-2">
+      Get a free, no-obligation quote from Sydney's trusted tree specialists. We'll assess your property and recommend the best solution for your trees.
+    </p>
+    <div class="reveal reveal-delay-3">
+      <a href="mailto:info@woodwisetrees.com.au" class="btn-cta">Get a Free Quote →</a>
+    </div>
+    <p class="cta-note reveal reveal-delay-4">No obligation • Fast response • Fully insured</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">
+    <img src="brand_assets/LOGO.jpg" alt="Woodwise logo" />
+    <div class="footer-brand-text">Woodwise Tree Solutions</div>
+  </div>
+  <div class="footer-right">
+    Sydney, Australia<br>
+    <span style="font-size:0.7rem;color:rgba(218,218,218,0.2);">© 2025 Woodwise Tree Solutions. All rights reserved.</span>
+  </div>
+</footer>
+
+<script>
+// ── REVEAL ON SCROLL ──
+(function() {
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.05, rootMargin: '0px 0px 60px 0px' });
+  revealEls.forEach(el => io.observe(el));
+  setTimeout(() => {
+    document.querySelectorAll('.reveal:not(.visible)').forEach(el => el.classList.add('visible'));
+  }, 800);
+})();
+</script>
+</body>
+</html>
